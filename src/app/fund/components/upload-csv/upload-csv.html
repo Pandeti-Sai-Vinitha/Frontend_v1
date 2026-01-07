@@ -1,0 +1,35 @@
+<div class="upload-container glass modern-card p-4">
+  <div class="upload-header mb-4">
+    <h5 class="upload-title"><i class="bi bi-cloud-arrow-up-fill me-2"></i> Upload Document</h5>
+    <p class="text-muted small">Select a CSV file to import new questions into the system.</p>
+  </div>
+
+  <div class="upload-body mb-4">
+    <div class="file-drop-zone" [class.has-file]="selectedFile">
+      <input type="file" id="csvFile" class="file-input" (change)="onFileSelected($event)" accept=".csv">
+      <div class="drop-zone-content">
+        <i class="bi bi-file-earmark-text file-icon"></i>
+        <span class="file-name">{{ selectedFile ? selectedFile.name : 'Choose a CSV file or drag it here' }}</span>
+        <span class="file-size text-muted small" *ngIf="selectedFile">{{ (selectedFile.size / 1024) | number:'1.1-1' }}
+          KB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="upload-actions d-grid gap-3">
+    <button class="btn btn-primary btn-lg" [disabled]="uploading || !selectedFile" (click)="upload()">
+      <span *ngIf="!uploading">Upload CSV</span>
+      <span *ngIf="uploading"><span class="spinner-border spinner-border-sm me-2"></span>Uploading...</span>
+    </button>
+    <button class="btn btn-action-muted" (click)="goBack()">
+      <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+    </button>
+  </div>
+
+  <div *ngIf="statusMessage" class="status-widget mt-4 animate-fade-in"
+    [class.error]="statusMessage.includes('failed')">
+    <i class="bi" [class.bi-info-circle]="!statusMessage.includes('failed')"
+      [class.bi-exclamation-triangle]="statusMessage.includes('failed')"></i>
+    <span>{{ statusMessage }}</span>
+  </div>
+</div>

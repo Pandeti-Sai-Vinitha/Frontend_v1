@@ -1,0 +1,105 @@
+<div class="qa-viewer-container">
+  <header class="qa-header glass shadow-sm">
+    <div class="header-left">
+      <h1 class="page-title">Checklist Validation</h1>
+    </div>
+    <div class="header-right d-flex gap-3">
+      <button class="btn btn-action-muted" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
+      <button class="btn btn-action-primary" (click)="downloadCSV()">
+        <i class="bi bi-download"></i> Download CSV
+      </button>
+    </div>
+  </header>
+
+  <main class="split-view">
+    <section class="checklist-panel scrollable-panel">
+      <div class="item-list">
+        <div *ngFor="let item of filteredRows" class="modern-card checklist-item"
+          [class.selected]="activeItemId === item.id" (click)="selectItem(item.id)">
+
+          <div class="item-top-row">
+            <div class="item-badge">#{{ item.id }}</div>
+            <div class="item-status">
+              <mat-icon [class]="'status-icon ' + getStatusColor(item.status)">
+                {{ getStatusIcon(item.status) }}
+              </mat-icon>
+            </div>
+            <div class="item-tag">{{ item['Regulation'] }}</div>
+          </div>
+
+          <div class="item-body">
+            <div class="field-group">
+              <label>Particulars</label>
+              <p class="field-text">{{ item['Particulars'] }}</p>
+            </div>
+
+            <div class="field-group">
+              <label>Answer</label>
+              <div [innerHTML]="item.AnswerHtml" class="answer-box"></div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Heading</label>
+                <p class="field-text-sm">{{ item['Heading'] }}</p>
+              </div>
+              <div class="field-group">
+                <label>Sub-Heading</label>
+                <p class="field-text-sm">{{ item['Sub- Heading'] }}</p>
+              </div>
+            </div>
+
+            <div class="search-criteria-card">
+              <label><i class="bi bi-search"></i> AI Search Criteria</label>
+              <p>{{ item['Where we get Information in Prospectus'] }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="comments-panel">
+      <div class="comments-container modern-card shadow-lg">
+        <div class="comments-header glass">
+          <span class="panel-label">Reviewer Comments</span>
+          <span class="item-ref">Item #{{ activeItemId }}</span>
+        </div>
+
+        <div class="comments-scroll-area">
+          <div *ngIf="comments.length > 0; else noComments" class="comment-list">
+            <div *ngFor="let comment of comments" class="comment-card">
+              <div class="comment-user-area">
+                <span class="user-avatar">{{ comment.reviewer.charAt(0) }}</span>
+                <div class="user-info">
+                  <span class="user-name">{{ comment.reviewer }}</span>
+                  <span class="comment-time">{{ comment.timestamp | date:'shortTime' }}</span>
+                </div>
+              </div>
+              <div class="comment-content">
+                {{ comment.comment }}
+              </div>
+            </div>
+          </div>
+          <ng-template #noComments>
+            <div class="empty-state">
+              <i class="bi bi-chat-dots-fill"></i>
+              <p>No comments for this item yet.</p>
+              <span class="hint">Start the conversation by posting below.</span>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="comment-input-area glass">
+          <div class="input-wrapper">
+            <textarea [(ngModel)]="newComment" placeholder="Write a comment..."></textarea>
+            <button class="btn-send" (click)="submitCommentFromRightPanel()" [disabled]="!newComment">
+              Post
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>

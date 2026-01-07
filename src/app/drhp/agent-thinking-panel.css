@@ -1,0 +1,178 @@
+.agent-panel {
+  width: 100%;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.thinking-card {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  height: 100%;
+  border-radius: 12px;   /* curved edges */
+  overflow: hidden;      /* ensures inner content respects the curve */
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 0.85rem;    /* minimal base font */
+  line-height: 1.4;
+}
+
+.agent-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.agent-header mat-icon {
+  font-size: 40px;       /* reduced size for minimal look */
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  padding: 6px;
+}
+
+.agent-header mat-icon.extractor {
+  color: #60a5fa;
+}
+
+.agent-header mat-icon.validator {
+  color: #34d399;
+}
+
+.agent-info {
+  flex: 1;
+}
+
+.agent-info h3 {
+  margin: 0;
+  font-size: 1rem;       /* reduced heading size */
+  font-weight: 500;
+}
+
+mat-chip {
+  font-size: 0.7rem;     /* smaller chip text */
+  height: 22px;
+  margin-top: 2px;
+}
+
+.chip-thinking { background: #f59e0b !important; color: white; }
+.chip-extracting { background: #3b82f6 !important; color: white; }
+.chip-validating { background: #10b981 !important; color: white; }
+.chip-complete { background: #6366f1 !important; color: white; }
+
+.current-task {
+  margin: 0.75rem 0;
+  padding: 0.5rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  font-size: 0.8rem;     /* compact text */
+}
+
+.reasoning-section {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: rgba(0,0,0,0.2);
+  border-left: 4px solid #FFD700;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.brain-icon {
+  animation: pulse 2s infinite;
+  color: #FFD700;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.reasoning-text {
+  font-style: italic;
+  line-height: 1.4;
+  font-size: 0.8rem;
+}
+
+.metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.confidence-bar {
+  margin-top: 0.75rem;
+}
+
+.confidence-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+}
+
+mat-progress-bar {
+  height: 6px;           /* slimmer bar */
+  border-radius: 4px;
+}
+
+mat-progress-bar.low ::ng-deep .mdc-linear-progress__bar-inner {
+  border-color: #ef4444 !important;
+}
+
+mat-progress-bar.medium ::ng-deep .mdc-linear-progress__bar-inner {
+  border-color: #f59e0b !important;
+}
+
+mat-progress-bar.high ::ng-deep .mdc-linear-progress__bar-inner {
+  border-color: #10b981 !important;
+}
+
+/* src/app/agent-thinking-panel.css */
+.thinking-card.animate {
+  animation: slideIn 0.5s ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* src/app/agent-thinking-panel.css */
+.thinking-card.animate {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chip-extracting { background-color: orange; }
+.chip-validating { background-color: dodgerblue; }
+.chip-complete   { background-color: seagreen; }
+.chip-thinking   { background-color: gray; }
+
+.low    { background-color: red; }
+.medium { background-color: orange; }
+.high   { background-color: green; }
+
+

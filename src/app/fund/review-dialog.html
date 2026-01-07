@@ -1,0 +1,74 @@
+<div class="review-dialog">
+  <h2 mat-dialog-title>
+    <mat-icon>rate_review</mat-icon>
+    Human Validation Required
+  </h2>
+  
+  <mat-dialog-content>
+    <div class="field-section">
+      <h3>Field Being Validated</h3>
+      <div class="field-name">{{ data.field }}</div>
+    </div>
+
+    <div class="extraction-section">
+      <h3>Extracted Value</h3>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Value</mat-label>
+        <textarea matInput [(ngModel)]="editedValue" rows="3"
+                  placeholder="Edit the extracted value if needed"></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="confidence-section">
+      <div class="confidence-header">
+        <h3>Confidence Score</h3>
+        <div class="confidence-value" [ngClass]="getConfidenceClass()">
+          {{ (data.confidence * 100).toFixed(0) }}%
+        </div>
+      </div>
+      <div class="confidence-bar-container">
+        <div class="confidence-bar" [style.width.%]="data.confidence * 100"
+             [ngClass]="getConfidenceClass()"></div>
+      </div>
+    </div>
+
+    <div class="warning-section">
+      <mat-icon class="warning-icon">warning</mat-icon>
+      <div class="warning-text">
+        <strong>Low confidence score. Requires human validation.</strong>
+        <p>The AI agent has flagged this extraction for review due to ambiguity in the source document or low pattern match confidence.</p>
+      </div>
+    </div>
+
+    <div class="source-section">
+      <h3>Source Information</h3>
+      <div class="source-detail">
+        <mat-icon>menu_book</mat-icon>
+        <span><strong>Document Section:</strong> {{ getSourceSection() }}</span>
+      </div>
+      <div class="source-detail">
+        <mat-icon>description</mat-icon>
+        <span><strong>Page Reference:</strong> Page 15-17 (Simulated)</span>
+      </div>
+    </div>
+
+    <div class="validator-notes-section">
+      <h3>Validator Agent Notes</h3>
+      <div class="notes-content">
+        {{ data.validatorNotes || 'No additional notes from validator agent.' }}
+      </div>
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="accent" (click)="onReject()">
+      <mat-icon>cancel</mat-icon>
+      Reject
+    </button>
+    <button mat-raised-button color="primary" (click)="onApprove()">
+      <mat-icon>check_circle</mat-icon>
+      Approve & Save
+    </button>
+  </mat-dialog-actions>
+</div>

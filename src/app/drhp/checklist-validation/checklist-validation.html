@@ -1,0 +1,161 @@
+<div class="checklist-page-container">
+  <header class="checklist-header glass shadow-sm">
+    <div class="header-left">
+      <h1 class="page-title">Checklist Validation</h1>
+      <span class="file-badge"><i class="bi bi-file-earmark-pdf"></i> {{ filename }}</span>
+    </div>
+    <div class="header-right d-flex gap-3">
+      <button class="btn btn-action-muted" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
+      <button class="btn btn-action-primary" (click)="downloadCSV()">
+        <i class="bi bi-download"></i> Download CSV
+      </button>
+    </div>
+  </header>
+
+  <main class="split-view">
+    <section class="checklist-panel scrollable-panel">
+      <!-- DHRP Selector -->
+      <div class="selector-card modern-card p-3 mb-4" *ngIf="dhrpEntries.length > 0">
+        <mat-form-field appearance="outline" class="brand-select w-100">
+          <mat-label>Select DHRP Document</mat-label>
+          <mat-select (selectionChange)="onDhrpSelect($event.value)">
+            <mat-option *ngFor="let entry of dhrpEntries" [value]="entry.filename">
+              {{ entry.displayName || entry.filename }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="search-section mb-4">
+        <div class="search-input-wrapper">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" class="form-control brand-input" [(ngModel)]="searchTerm"
+            placeholder="Search by particulars or ID...">
+        </div>
+      </div>
+
+      <div class="item-list">
+        <div *ngFor="let item of filteredRows" class="modern-card checklist-item"
+          [class.selected]="activeItemId === item.id" (click)="selectItem(item.id)">
+
+          <div class="item-top-row">
+            <span class="item-badge">#{{ item.id }}</span>
+            <div class="item-status">
+              <mat-icon [class]="'status-icon ' + getStatusColor(item.status)">
+                {{ getStatusIcon(item.status) }}
+              </mat-icon>
+            </div>
+            <span class="item-tag">{{ item['Regulation'] }}</span>
+          </div>
+
+          <div class="item-body">
+            <div class="field-group">
+              <label>Particulars</label>
+              <p class="field-text">{{ item['Particulars'] }}</p>
+            </div>
+
+            <div class="field-group">
+              <label>Answer</label>
+              <div [innerHTML]="item.AnswerHtml" class="answer-box"></div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Heading</label>
+                <p class="field-text-sm">{{ item['Heading'] }}</p>
+              </div>
+              <div class="field-group">
+                <label>Sub-Heading</label>
+                <p class="field-text-sm">{{ item['Sub- Heading'] }}</p>
+              </div>
+            </div>
+
+            <div class="search-criteria-card">
+              <label><i class="bi bi-search"></i> AI Search Logic</label>
+              <p>{{ item['What AI search for in DRHP'] }}</p>
+            </div>
+
+            <div class="remarks-box mt-3" *ngIf="item['Remarks']">
+              <label><i class="bi bi-info-circle"></i> Remarks</label>
+              <p>{{ item['Remarks'] }}</p>
+            </div>
+
+            <hr class="my-4 op-10">
+
+            <div class="validation-controls">
+              <div class="field-grid mb-3">
+                <mat-form-field appearance="outline" class="brand-select">
+                  <mat-label>Compliance Status</mat-label>
+                  <mat-select [(value)]="item.status">
+                    <mat-option value="compliant">
+                      <mat-icon class="status-icon success">check_circle</mat-icon> Compliant
+                    </mat-option>
+                    <mat-option value="partial">
+                      <mat-icon class="status-icon warning">warning</mat-icon> Partial
+                    </mat-option>
+                    <mat-option value="non-compliant">
+                      <mat-icon class="status-icon error">cancel</mat-icon> Non-Compliant
+                    </mat-option>
+                    <mat-option value="not-applicable">
+                      <mat-icon class="status-icon disabled">do_not_disturb_on</mat-icon> N/A
+                    </mat-option>
+                    <mat-option value="pending">
+                      <mat-icon class="status-icon pending">history</mat-icon> Pending
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="brand-input-field">
+                  <mat-label>Page Ref</mat-label>
+                  <input matInput [(ngModel)]="item.pageReference" placeholder="e.g. 12-15">
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="brand-textarea w-100 mb-3">
+                <mat-label>Evidence / Findings</mat-label>
+                <textarea matInput [(ngModel)]="item.evidence" rows="2"></textarea>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="brand-textarea w-100">
+                <mat-label>Reviewer Notes</mat-label>
+                <textarea matInput [(ngModel)]="item.reviewerNotes" rows="2"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="viewer-panel">
+      <div class="pdf-container modern-card shadow-lg">
+        <div class="pdf-toolbar glass">
+          <div class="toolbar-left">
+            <span class="panel-label">Source Document</span>
+            <span class="page-count text-muted small ms-2">Page 1 of --</span>
+          </div>
+          <div class="toolbar-actions d-flex gap-2">
+            <button class="btn-tool" matTooltip="Zoom In"><i class="bi bi-zoom-in"></i></button>
+            <button class="btn-tool" matTooltip="Zoom Out"><i class="bi bi-zoom-out"></i></button>
+            <button class="btn-tool" matTooltip="Download Original"><i class="bi bi-download"></i></button>
+          </div>
+        </div>
+
+        <div class="pdf-placeholder-area">
+          <div class="placeholder-content">
+            <div class="illustration-box mb-4">
+              <i class="bi bi-file-pdf"></i>
+            </div>
+            <h3>Document Preview</h3>
+            <p class="text-muted">The PDF viewer module will render the source document here for manual verification.
+            </p>
+            <div class="badge-hint mt-4">
+              <i class="bi bi-layers"></i> Interactive Sync Enabled
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>

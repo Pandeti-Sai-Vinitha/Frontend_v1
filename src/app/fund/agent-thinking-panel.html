@@ -1,0 +1,54 @@
+<div class="agent-panel" *ngIf="agentThinking">
+  <mat-card class="thinking-card">
+    <mat-card-header>
+      <div class="agent-header">
+        <mat-icon>{{ getAgentIcon(agentThinking) }}</mat-icon>
+        <div class="agent-info">
+          <h3>{{ agentThinking.agentType }} Agent</h3>
+          <mat-chip [class]="getChipClass(agentThinking.status)">
+            {{ agentThinking.status | titlecase }}
+          </mat-chip>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- ✅ Current Task now shows processing stages -->
+      <div class="current-task">
+        <strong>Current Task:</strong>
+        <div class="processing-panel" *ngIf="processingStages.length > 0">
+          <ul class="panel-list">
+            <li *ngFor="let stage of processingStages">
+              <span class="company-name">{{ stage.company }}</span>
+              <span class="stage-text">{{ stage.stage }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reasoning-section">
+        <mat-icon class="brain-icon">psychology</mat-icon>
+        <span>Agent Reasoning...</span>
+        <div>{{ agentThinking.reasoning }}</div>
+      </div>
+
+      <div class="metadata" *ngIf="agentThinking.currentField">
+        <mat-icon>description</mat-icon>
+        <span><strong>Field:</strong> {{ agentThinking.currentField }}</span>
+        <mat-icon>menu_book</mat-icon>
+        <span><strong>Section:</strong> {{ agentThinking.sourceSection }}</span>
+      </div>
+
+      <div class="confidence-bar">
+        <span>Confidence: {{ (agentThinking.confidence * 100).toFixed(0) }}%</span>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="agentThinking.confidence * 100"
+          [class.low]="agentThinking.confidence < 0.7"
+          [class.medium]="agentThinking.confidence >= 0.7 && agentThinking.confidence < 0.85"
+          [class.high]="agentThinking.confidence >= 0.85">
+        </mat-progress-bar>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

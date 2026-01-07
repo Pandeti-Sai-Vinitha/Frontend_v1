@@ -1,0 +1,72 @@
+<div class="extraction-progress">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>analytics</mat-icon>
+        Live Extraction Progress
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="progress-list">
+        <!-- Loop through all progress items -->
+        <div
+          class="progress-item"
+          *ngFor="let item of extractionProgress"
+          [ngClass]="getProgressClass(item.status)"
+        >
+          <!-- Status Icon -->
+          <mat-icon class="progress-icon">
+            {{ getProgressIcon(item.status) }}
+          </mat-icon>
+
+          <!-- Field + Value + Notes -->
+          <div class="progress-info">
+            <!-- Field name -->
+            <div class="field-name">{{ item.field }}</div>
+
+            <!-- Show value once populated -->
+            <div class="field-value" *ngIf="item.value && item.value.length > 0">
+              {{ item.value }}
+            </div>
+
+            <!-- Validator notes if flagged -->
+            <div class="validator-notes" *ngIf="item.validatorNotes">
+              <mat-icon class="note-icon">warning</mat-icon>
+              {{ item.validatorNotes }}
+            </div>
+          </div>
+
+          <!-- Confidence Badge -->
+          <div
+            class="confidence-badge"
+            *ngIf="item.confidence > 0"
+            [ngClass]="getConfidenceClass(item.confidence)"
+          >
+            {{ (item.confidence * 100).toFixed(0) }}%
+          </div>
+
+          <!-- Review Button (when flagged) -->
+          <button
+            mat-raised-button
+            color="primary"
+            *ngIf="item.status === 'flagged'"
+            (click)="openReviewDialog(item)"
+            class="review-btn"
+          >
+            <mat-icon>rate_review</mat-icon>
+            Review
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <!-- Stop Processing Action 
+    <mat-card-actions>
+      <button mat-raised-button color="warn" (click)="stopProcessing()">
+        <mat-icon>stop</mat-icon>
+        Stop Processing
+      </button>
+    </mat-card-actions>-->
+  </mat-card>
+</div>

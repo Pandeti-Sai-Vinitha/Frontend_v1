@@ -1,0 +1,65 @@
+<div class="home-container">
+    <div class="welcome-section">
+        <h1>Welcome to Vault</h1>
+        <p>Select your document workspace to get started</p>
+        <button class="add-doc-btn" (click)="toggleModal()">
+            <i class="bi bi-plus-lg"></i>
+            <span>Add New Document</span>
+        </button>
+    </div>
+
+    <div class="cards-container">
+        <div class="selection-card drhp-card" (click)="navigateTo('drhp')">
+            <div class="icon-wrapper">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <h2>DRHP Xtractor</h2>
+            <p>Analyze Draft Red Herring Prospectus documents with AI-powered extraction and checklist validation.</p>
+            <button class="action-btn">Enter Workspace</button>
+        </div>
+
+        <div class="selection-card fund-card" (click)="navigateTo('fund')">
+            <div class="icon-wrapper">
+                <i class="bi bi-safe2"></i>
+            </div>
+            <h2>Fund Xtractor</h2>
+            <p>Streamline fund document analysis, compliance checking, and automated reporting workflows.</p>
+            <button class="action-btn">Enter Workspace</button>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" *ngIf="showModal" (click)="toggleModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Create New Workspace</h3>
+                <button class="close-btn" (click)="toggleModal()">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Document Name</label>
+                    <input type="text" [(ngModel)]="documentName" placeholder="e.g. IPO Prospectus 2024"
+                        class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Questions Setup (.csv)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" (change)="onFileSelected($event)" accept=".csv" id="fileInput" hidden>
+                        <label for="fileInput" class="file-label" [class.file-selected]="selectedFile">
+                            <i class="bi bi-cloud-arrow-up" *ngIf="!selectedFile"></i>
+                            <i class="bi bi-file-earmark-check" *ngIf="selectedFile"></i>
+                            <span>{{ selectedFile ? selectedFile.name : 'Drag and drop or click to upload' }}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" (click)="toggleModal()">Cancel</button>
+                <button class="btn-create" [disabled]="!documentName || !selectedFile" (click)="createDocument()">Create
+                    Workspace</button>
+            </div>
+        </div>
+    </div>
+</div>

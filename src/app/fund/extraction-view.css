@@ -1,0 +1,127 @@
+@media (max-width: 1200px) {
+  .extraction-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.extraction-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.extraction-progress mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #ccc;
+  background: #f9f9f9;
+  transition: all 0.3s ease;
+  flex-wrap: wrap;
+}
+
+.review-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  margin-left: auto;
+}
+
+.progress-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.progress-info {
+  flex: 1;
+}
+
+.field-name {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.field-value {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+.validator-notes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #fff3e0;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #e65100;
+}
+
+.note-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.confidence-badge {
+  background: #e8f5e9;
+  color: #1b5e20;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.status-pending {
+  border-left-color: #9e9e9e;
+}
+
+.status-extracting {
+  border-left-color: #3b82f6;
+  background: #dbeafe;
+  animation: pulse 2s infinite;
+}
+
+.status-validating {
+  border-left-color: #1e3a8a;
+  background: #bfdbfe;
+}
+
+.status-complete {
+  border-left-color: #10b981;
+  background: #d1fae5;
+}
+
+.status-flagged {
+  border-left-color: #ff9800;
+  background: #fff3e0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}

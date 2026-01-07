@@ -1,0 +1,112 @@
+.upload-container {
+  max-width: 480px;
+  margin: 4rem auto;
+  border-radius: 20px;
+}
+
+.upload-title {
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.025em;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.file-drop-zone {
+  position: relative;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  transition: all 0.2s;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.file-drop-zone:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.file-drop-zone.has-file {
+  border-color: var(--secondary);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.drop-zone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.file-icon {
+  font-size: 2.5rem;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.file-drop-zone:hover .file-icon {
+  transform: scale(1.1);
+  color: var(--primary);
+}
+
+.file-name {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text-main);
+}
+
+.btn-lg {
+  height: 48px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.status-widget {
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.05);
+  color: #ef4444;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+
+.status-widget:not(.error) {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.btn-action-muted {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
